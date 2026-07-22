@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "The Secret Challenge"
+version = "1.0.0"
+id = "artifacts/secret-challenge"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22400
+
+[services.development]
+run = "pnpm --filter @workspace/secret-challenge run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/secret-challenge", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/secret-challenge/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22400"
+BASE_PATH = "/"
